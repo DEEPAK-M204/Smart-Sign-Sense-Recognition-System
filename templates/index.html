@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Sign Sense</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800;900&family=Rajdhani:wght@300;400;500;600&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="bg-grid"></div>
+  <div class="bg-glow glow-1"></div>
+  <div class="bg-glow glow-2"></div>
+
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo">
+        <div class="logo-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v1"/>
+            <path d="M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2"/>
+            <path d="M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8"/>
+            <path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 16"/>
+          </svg>
+        </div>
+        <div>
+          <span class="logo-main">SMART SIGN SENSE</span>
+          <span class="logo-sub">Indian Sign Language · AI Recognition</span>
+        </div>
+      </div>
+      <div class="header-right">
+        <div class="pulse-dot"></div>
+        SYSTEM ONLINE
+      </div>
+    </div>
+  </header>
+
+  <nav class="tab-nav">
+    <div class="tab-nav-inner">
+      <button class="tab-btn active" data-tab="detection">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/></svg>
+        Sign Detection
+      </button>
+      <button class="tab-btn" data-tab="feedback">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        Feedback
+      </button>
+    </div>
+  </nav>
+
+  <main class="main">
+    <!-- TAB: Detection -->
+    <div id="tab-detection" class="tab-content active">
+      <div class="detection-layout">
+
+        <!-- Left: Live detection -->
+        <div class="card">
+          <div class="card-header">
+            <span class="card-label">LIVE DETECTION</span>
+            <span class="badge-active">● ACTIVE</span>
+          </div>
+          <div class="scan-area">
+            <div class="scan-rings">
+              <div class="ring ring-1"></div>
+              <div class="ring ring-2"></div>
+              <div class="ring ring-3"></div>
+              <div class="hand-center">
+                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v1"/>
+                  <path d="M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2"/>
+                  <path d="M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8"/>
+                  <path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 16"/>
+                </svg>
+              </div>
+            </div>
+            <p class="status-line" id="status">🕓 Detection stopped</p>
+            <p class="prediction-output" id="prediction">🖐 Waiting for sign...</p>
+          </div>
+
+          <!-- Sentence output -->
+          <div style="margin-top:1rem; padding:1rem; background:rgba(0,245,255,0.04); border:1px solid rgba(0,245,255,0.12); border-radius:10px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
+              <span class="card-label">SENTENCE OUTPUT</span>
+              <button id="clear-sentence" style="background:none; border:1px solid rgba(255,45,120,0.4); color:#ff2d78; padding:0.3rem 0.8rem; border-radius:6px; font-family:'Rajdhani',sans-serif; font-size:0.75rem; cursor:pointer;">Clear</button>
+            </div>
+            <p id="sentence-output" style="font-family:'Orbitron',monospace; font-size:1.1rem; color:#00f5ff; min-height:1.5rem;">
+              <span style="color:#64748b;">Waiting for sentence...</span>
+            </p>
+          </div>
+        </div>
+
+        <!-- Right: Language selection -->
+        <div class="card">
+          <div class="card-header">
+            <span class="card-label">OUTPUT LANGUAGE</span>
+          </div>
+          <div class="lang-grid">
+            <button class="lang-btn active" data-lang="en">
+              <span class="lang-flag">🇬🇧</span><span class="lang-name">English</span>
+            </button>
+            <button class="lang-btn" data-lang="hi">
+              <span class="lang-flag">🇮🇳</span><span class="lang-name">Hindi</span>
+            </button>
+            <button class="lang-btn" data-lang="ta">
+              <span class="lang-flag">🔶</span><span class="lang-name">Tamil</span>
+            </button>
+            <button class="lang-btn" data-lang="te">
+              <span class="lang-flag">🔷</span><span class="lang-name">Telugu</span>
+            </button>
+            <button class="lang-btn" data-lang="ml">
+              <span class="lang-flag">🟢</span><span class="lang-name">Malayalam</span>
+            </button>
+            <button class="lang-btn" data-lang="bn">
+              <span class="lang-flag">🟡</span><span class="lang-name">Bengali</span>
+            </button>
+            <button class="lang-btn" data-lang="mr">
+              <span class="lang-flag">🟠</span><span class="lang-name">Marathi</span>
+            </button>
+          </div>
+
+          <select id="language" class="form-input" style="margin-bottom:1rem;">
+            <option value="en" selected>English</option>
+            <option value="hi">Hindi</option>
+            <option value="ta">Tamil</option>
+            <option value="te">Telugu</option>
+            <option value="ml">Malayalam</option>
+            <option value="bn">Bengali</option>
+            <option value="mr">Marathi</option>
+          </select>
+
+          <div class="info-pill">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+            Live translation &amp; speech in selected language
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- TAB: Feedback -->
+    <div id="tab-feedback" class="tab-content">
+      <div class="feedback-wrap">
+        <div class="card feedback-card">
+          <div class="card-header">
+            <span class="card-label">HELP US IMPROVE</span>
+          </div>
+          <p class="feedback-desc">If the system predicted an incorrect sign, submit the correct meaning below. Your input directly helps improve model accuracy.</p>
+          <form id="feedback-form" class="feedback-form">
+            <div class="form-group">
+              <label class="form-label">CORRECT SIGN MEANING</label>
+              <input type="text" id="correct-word" class="form-input" placeholder="e.g. Hello, Thank You..." required />
+            </div>
+            <button type="submit" class="submit-btn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13"/><path d="M22 2L15 22L11 13L2 9L22 2Z"/></svg>
+              Submit Feedback
+            </button>
+          </form>
+          <p id="feedback-msg" class="feedback-msg"></p>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

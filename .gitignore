@@ -1,0 +1,32 @@
+# Python virtual environment
+venv/
+env/
+__pycache__/
+*.pyc
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs / temp files
+*.log
+*.tmp
+
+# Model files (optional - if large)
+models/*.h5
+
+# Data files (runtime generated)
+data/prediction.json
+data/sentence.json
+data/lang.json
+
+# If raw data is large (optional)
+data/raw/
+data/processed/
+
+# IDE files
+.vscode/
+.idea/
+
+# Temporary audio files
+*.mp3
